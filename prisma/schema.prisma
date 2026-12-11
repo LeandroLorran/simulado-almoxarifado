@@ -23,29 +23,35 @@ model User {
   sessions      Session[]
   accounts      Account[]
   areas         Areas[]
+  role          String?
+  banned        Boolean?  @default(false)
+  banReason     String?   @db.Text
+  banExpires    DateTime?
+
   @@unique([email])
   @@map("user")
 }
 
 model Areas {
-  areasId Int @id @default(autoincrement()) @map("areas_ID")
+  areasId   Int     @id @default(autoincrement()) @map("areas_ID")
   areasNome String? @map("areas_NOME")
- 
-  user          User[]
+
+  user User[]
+
   @@map("areas")
 }
 
-
 model Session {
-  id        String   @id
-  expiresAt DateTime
-  token     String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  ipAddress String?  @db.Text
-  userAgent String?  @db.Text
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id             String   @id
+  expiresAt      DateTime
+  token          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  ipAddress      String?  @db.Text
+  userAgent      String?  @db.Text
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  impersonatedBy String?  @db.Text
 
   @@unique([token])
   @@index([userId(length: 191)])

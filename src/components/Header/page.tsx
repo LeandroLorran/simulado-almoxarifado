@@ -1,5 +1,7 @@
 import React from "react";
 import { Package, LayoutGrid, CirclePlus, PackagePlus, UserRoundPlus, UsersRound, UserRound } from "lucide-react";
+import Link from "next/link";
+
 
 export default function Header() {
   return (
@@ -13,23 +15,23 @@ export default function Header() {
         <div className="flex flex-col gap-7 mb-140">
           <div className="flex gap-5 items-center">
             <LayoutGrid size={32} color="#ffff" />
-            <p className="text-white text-2xl">Dashboard</p>
+            <Link href="./dashboard" className="text-white text-2xl">Dashboard</Link>
           </div>
           <div className="flex gap-5 items-center">
             <CirclePlus size={32} color="#ffff" />
-            <p className="text-white text-2xl">Pedidos</p>
+            <Link href="/pedidos" className="text-white text-2xl">Pedidos</Link>
           </div>
           <div className="flex gap-5 items-center">
             <PackagePlus size={32} color="#ffff" />
-            <p className="text-white text-2xl">Catalogo de Items</p>
+            <Link href="/catalogo" className="text-white text-2xl">Catalogo de Items</Link>
           </div>
           <div className="flex gap-5 items-center">
             <UserRoundPlus size={32} color="#ffff" />
-            <p className="text-white text-2xl">Cadastro de Usuarios</p>
+            <Link href="/usuarios/novo" className="text-white text-2xl">Cadastro de Usuarios</Link>
           </div>
           <div className="flex gap-5 items-center">
             <UsersRound size={32} color="#ffff" />
-            <p className="text-white text-2xl">Listagem de Usuarios</p>
+            <Link href="/usuarios" className="text-white text-2xl">Listagem de Usuarios</Link>
           </div>
         </div>
 
