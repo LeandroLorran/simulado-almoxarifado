@@ -1,3 +1,4 @@
+
 const periodos = ["Dia", "Semana", "Mês", "Ano"];
 const periodoAtivo = "Mês";
 
@@ -17,17 +18,18 @@ const pedidos = [
 
 const colunas = ["Código", "Solicitante", "Área", "Prazo", "Status"];
 
-export default function DashboardPage() {
+export default  function DashboardPage() {
+
   return (
-    <div className="w-full h-full pt-30 px-20">
+    <div className="w-full h-full">
       <div className="flex justify-between items-center mb-10">
-        <h1 className="text-4xl font-bold">Dashboard</h1>
+        <h1 className="text-5xl font-bold">Dashboard</h1>
         <div className="flex gap-2">
           {periodos.map((p) => (
             <button
               key={p}
               className={`rounded-lg w-20 h-9 text-sm font-bold border border-[#adadb2] ${
-                p === periodoAtivo ? "bg-navy text-white" : "text-navy"
+                p === periodoAtivo ? "bg-[#16245A] text-white" : "text-navy"
               }`}
             >
               {p}

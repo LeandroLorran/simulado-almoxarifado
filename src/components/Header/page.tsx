@@ -1,49 +1,63 @@
 import React from "react";
-import { Package, LayoutGrid, CirclePlus, PackagePlus, UserRoundPlus, UsersRound, UserRound } from "lucide-react";
 import Link from "next/link";
+import {
+  Package,
+  LayoutGrid,
+  CirclePlus,
+  PackagePlus,
+  UserRoundPlus,
+  UsersRound,
+  UserRound,
+  LockKeyhole,
+} from "lucide-react";
 
+type HeaderProps = {
+  nome: string;
+  perfil: "ADMINISTRADOR" | "INSTRUTOR";
+};
 
-export default function Header() {
+function Item({ href, icon, children }: { href: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className=" h-full w-[20%] ">
-      <div className="flex flex-col items-center pt-15 h-full bg-[#16245A] gap-5">
-        <div className="flex items-center gap-5 mb-20">
-          <Package size={50} color="#ffff" />
-          <h1 className="text-white text-3xl">Almoxarifado</h1>
+    <Link href={href} className="flex items-center gap-3 text-white font-bold text-base hover:opacity-80">
+      {icon}
+      {children}
+    </Link>
+  );
+}
+
+export default function Header({ nome, perfil }: HeaderProps) {
+  const isAdmin = perfil === "ADMINISTRADOR";
+
+  return (
+    <aside className="h-full w-[15%] bg-[#16245A] flex flex-col px-[53] pt-[49] pb-6">
+      <div className="flex items-center gap-2 text-white font-bold text-base">
+        <Package size={24} />
+        Almoxarifado
+      </div>
+
+      <nav className="flex flex-col gap-[34] mt-[90]">
+        <Item href="/dashboard" icon={<LayoutGrid size={24} />}>Dashboard</Item>
+        <Item href="/pedido" icon={<CirclePlus size={24} />}>Pedidos</Item>
+        <Item href="/catalogo" icon={<PackagePlus size={24} />}>Catálogo de Items</Item>
+        <Item href="/senha" icon={<LockKeyhole size={24} />}>Alterar senha</Item>
+        {isAdmin && (
+          <>
+            <Item href="/usuarios/novo" icon={<UserRoundPlus size={24} />}>Cadastro de Usuários</Item>
+            <Item href="/usuarios" icon={<UsersRound size={24} />}>Listagem de Usuários</Item>
+          </>
+        )}
+      </nav>
+
+      <div className="mt-auto -ml-7 flex items-center gap-3 text-white">
+        <div className="relative">
+          <UserRound size={44} />
+          <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-400 border-2 border-navy" />
         </div>
-
-        <div className="flex flex-col gap-7 mb-140">
-          <div className="flex gap-5 items-center">
-            <LayoutGrid size={32} color="#ffff" />
-            <Link href="./dashboard" className="text-white text-2xl">Dashboard</Link>
-          </div>
-          <div className="flex gap-5 items-center">
-            <CirclePlus size={32} color="#ffff" />
-            <Link href="/pedidos" className="text-white text-2xl">Pedidos</Link>
-          </div>
-          <div className="flex gap-5 items-center">
-            <PackagePlus size={32} color="#ffff" />
-            <Link href="/catalogo" className="text-white text-2xl">Catalogo de Items</Link>
-          </div>
-          <div className="flex gap-5 items-center">
-            <UserRoundPlus size={32} color="#ffff" />
-            <Link href="/usuarios/novo" className="text-white text-2xl">Cadastro de Usuarios</Link>
-          </div>
-          <div className="flex gap-5 items-center">
-            <UsersRound size={32} color="#ffff" />
-            <Link href="/usuarios" className="text-white text-2xl">Listagem de Usuarios</Link>
-          </div>
-        </div>
-
-        <div className="flex items-center">
-            <UserRound size={62} color="#fff" />
-
-            <div className="flex flex-col gap-2 text-white">
-                <p>Mariana costa</p>
-                <p>Administrador</p>
-            </div>
+        <div className="flex flex-col">
+          <p className="font-bold text-base">{nome}</p>
+          <p className="font-bold text-[13px]">{isAdmin ? "Administrador" : "Instrutor"}</p>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

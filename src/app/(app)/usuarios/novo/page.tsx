@@ -1,95 +1,52 @@
-import React from "react";
+import { criarUsuario } from "./actions"
 
-export default function NovoUsuariosPage() {
+
+const areas = ["TI", "Artes", "Moda", "Línguas", "Saúde"];
+const perfis = ["Instrutor", "Administrador"];
+const campo = "border border-[#adadb2] rounded-[5px] h-[42px] px-3";
+
+export default function Page() {
+
+
   return (
-    <div className="flex flex-col flex-1 pl-20 pt-20">
-      <h2 className="text-3xl font-bold mb-3">Cadastro de usuário</h2>
-      <p className="text-[18px] mb-20">Preencha todos os campos</p>
+    <div>
+      <h1 className="text-4xl font-bold">Cadastro de usuário</h1>
+      <p className="text-xl mt-2 mb-8">Preencha todos os campos</p>
 
-      <div className="border border-[#AEAEB2] rounded-2xl w-[70%] h-[60%] pt-10">
-        <form action="" className="flex flex-col gap-17 w-full h-full px-20">
-          <div className="w-full h-[10%]">
-            <label htmlFor="">Nome completo</label>
-            <input
-              type="text"
-              name="nome"
-              id="nome"
-              required
-              className="w-full h-full border border-[#AEAEB2] rounded-[8]"
-            />
-          </div>
+      <form action={criarUsuario} className="bg-white border border-[#adadb2] rounded-[10px] p-10 max-w-[889] flex flex-col gap-3">
+        <label className="text-xl">Nome completo</label>
+        <input className={`${campo} mb-3`} name="nome" />
+        <label className="text-xl">E-mail institucional</label>
+        <input type="email" className={`${campo} mb-3`} name="email"/>
 
-          <div className="w-full h-[10%]">
-            <label htmlFor="">E-mail institucional</label>
-            <input
-              type="text"
-              name="email"
-              id="email"
-              required
-              className="w-full h-full border border-[#AEAEB2] rounded-[8]"
-            />
-          </div>
+        <div className="grid grid-cols-2 gap-6 mb-3">
+          <label className="flex flex-col gap-2 text-xl">
+            Senha
+            <input type="password" name="senha" className={campo} />
+          </label>
+          <label className="flex flex-col gap-2 text-xl">
+            Perfil de acesso
+            <select className={`${campo} text-base`}>
+              {perfis.map((p) => <option key={p}>{p}</option>)}
+            </select>
+          </label>
+        </div>
 
-          <div className="flex items-center justify-between w-full h-[10%]">
-            <div className="w-[40%] h-full">
-              <label htmlFor="">Senha</label>
-              <input
-                type="password"
-                name="senha"
-                id="senha"
-                className="w-full h-full border border-[#AEAEB2] rounded-[8]"
-                required
-              />
-            </div>
+        <p className="text-xl">Áreas de atuação do instrutor</p>
+        <div className="flex gap-8 mb-3 text-lg">
+          {areas.map((a) => (
+            <label key={a} className="flex items-center gap-2">
+              <input type="checkbox" className="size-5" /> {a}
+            </label>
+          ))}
+        </div>
 
-            <div className="flex w-[40%] h-full">
-              <label htmlFor="">Perfil de acesso</label>
-              <select
-                name=""
-                id=""
-                className="w-full h-full border border-[#AEAEB2] rounded-[8]"
-                required
-              >
-                <option value="default">Escolha um</option>
-                <option value="1">Instrutor</option>
-                <option value="2">Administrador</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex flex-col w-full h-[10%]">
-            <h3>Áreas de atuação do instrutor</h3>
-
-            <div className="w-full flex justify-between">
-              <div className="flex w-[10%] h-full gap-3">
-                <button className="h-full w-[25%] border border-[#AEAEB2] rounded-[6]"></button>
-                <p>TI</p>
-              </div>
-              <div className="flex w-[10%] h-full gap-3">
-                <button className="h-full w-[25%] border border-[#AEAEB2] rounded-[6]"></button>
-                <p>Artes</p>
-              </div>
-              <div className="flex w-[10%] h-full gap-3">
-                <button className="h-full w-[25%] border border-[#AEAEB2] rounded-[6]"></button>
-                <p>Moda</p>
-              </div>
-              <div className="flex w-[10%] h-full gap-3">
-                <button className="h-full w-[25%] border border-[#AEAEB2] rounded-[6]"></button>
-                <p>Línguas</p>
-              </div>
-              <div className="flex w-[10%] h-full gap-3">
-                <button className="h-full w-[25%] border border-[#AEAEB2] rounded-[6]"></button>
-                <p>Saúde</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex gap-10 justify-end w-full h-[10%] ">
-            <button type="reset" className="h-full bg-[#16245A] w-[15%] text-white rounded-2xl hover:bg-[#304cb9]">Limpar</button>
-            <button type="submit" className="h-full bg-[#16245A] w-[15%] text-white rounded-2xl hover:bg-[#304cb9]">Cadastrar</button>
-          </div>
-        </form>
-      </div>
+        <div className="flex justify-end gap-5">
+          <button type="reset" className="bg-[#16245A] text-white font-bold rounded-lg h-12 w-[167]">Limpar</button>
+          <button type="submit" className="bg-[#16245A] text-white font-bold rounded-lg h-12 w-[167]">Cadastrar</button>
+        </div>
+      </form>
     </div>
   );
 }
+

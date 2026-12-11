@@ -21,6 +21,7 @@ export default function SignInPage() {
 
     if (res.error) {
       setError(res.error.message || "Algo deu errado!.");
+      console.log(res.error);
     } else {
       router.push("/dashboard");
     }

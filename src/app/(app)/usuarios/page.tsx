@@ -1,52 +1,53 @@
-import React from "react";
-
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
 
 const usuarios = [
-  { nome: "Dionathan", email: "dionathan@instituicao.edu.br", perfil:"Administrador", areas:"-", acoes:"Editar"},
-  { nome: "Henrique", email: "henrique@instituicao.edu.br", perfil:"Administrador", areas:"-", acoes:"Editar"},
-  { nome: "Ana Paula Ribeiro", email: "ana.ribeiro@instituicao.edu.br", perfil:"Instrutor", areas:"TI, Artes", acoes:"Editar"},
-  { nome: "Carlos Henrique", email: "carlos.henrique@instituicao.edu.br", perfil:"Instrutor", areas:"-", acoes:"Editar"},
-  
+  { nome: "Dionathan", email: "dionathan@instituicao.edu.br", perfil: "Administrador", areas: "-" },
+  { nome: "Henrique", email: "henrique@instituicao.edu.br", perfil: "Administrador", areas: "-" },
+  { nome: "Ana Paula Ribeiro", email: "ana.ribeiro@instituicao.edu.br", perfil: "Instrutor", areas: "TI, Artes" },
+  { nome: "Carlos Henrique", email: "carlos.henrique@instituicao.edu.br", perfil: "Instrutor", areas: "Moda" },
 ];
 
+const colunas = ["Nome", "E-mail institucional", "Perfil", "Áreas de atuação", "Ações"];
 
+export default async function Page() {
 
+  const users = await prisma.user.findMany();
+  const areas = await prisma.areas.findMany();
 
-export default function UsuariosPage() {
+  
   return (
-    <div className="flex flex-col flex-1 pl-20 pt-40 pr-20">
-      <div className="flex w-full justify-between mb-30">
-        <h2 className="font-bold text-4xl">Listagem de usuários</h2>
-        <button className="bg-[#16245A] px-20 py-5 text-white rounded-2xl font-bold">
+    <div>
+      <div className="flex justify-between items-center mb-14">
+        <h1 className="text-4xl font-bold">Listagem de usuários</h1>
+        <Link href="/usuarios/novo" className="bg-[#16245A] text-white font-bold rounded-lg h-12 w-[235] flex items-center justify-center">
           Novo usuário
-        </button>
+        </Link>
+      
       </div>
 
-      <div className="flex flex-col w-full h-[10%] gap-5 mb-20">
-        <h3 className="font-bold">Filtro de usuário</h3>
-        <input
-          type="text"
-          className="w-full h-full border border-[#B8BBBE] rounded-2xl pl-3 "
-        />
+      <div className="border border-[#e2e8f0] rounded-xl overflow-hidden">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-[#d9d9d9] text-xs text-slate-500">
+            <tr>
+              {colunas.map((c) => <th key={c} className="p-3 font-medium">{c}</th>)}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#e2e8f0]">
+            {users.map((u) => (
+              <tr key={u.email}>
+                <td className="p-3">{u.name}</td>
+                <td className="p-3">{u.email}</td>
+                <td className="p-3">{u.role}</td>
+                <td className="p-3">{u.banned ? "Sim" : "-"}</td>
+                <td className="p-3 text-blue-700 underline">
+                  <Link href={`/usuarios/1`}>Ver detalhes</Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-
-      <table className="w-full h-[50%] border-3 border-[#E2E8F0] ">
-        <tr className="bg-[#D9D9D9] h-[10%]"> 
-          <th>Nome</th>
-          <th>E-mail institucional</th>
-          <th>Perfil</th>
-          <th>Áreas de atuação</th>
-          <th>Ações</th>
-        </tr>
-        <tr className="border ">
-            <td>Dionathan</td>
-            <td>dionathan@instituicao.edu.br</td>
-            <td>Administrador</td>
-            <td>-</td>
-            <td>Editar</td>
-        </tr>
-       
-      </table>
     </div>
   );
 }
